@@ -1,0 +1,31 @@
+<?php
+
+declare(strict_types=1);
+
+namespace BirchSeek\Contao\ContaoManager;
+
+use BirchSeek\Contao\BirchSeekContaoBundle;
+use Contao\ManagerPlugin\Bundle\BundlePluginInterface;
+use Contao\ManagerPlugin\Bundle\Config\BundleConfig;
+use Contao\ManagerPlugin\Bundle\Parser\ParserInterface;
+use Contao\ManagerPlugin\Routing\RoutingPluginInterface;
+use Contao\NewsBundle\ContaoNewsBundle;
+use Symfony\Component\Config\Loader\LoaderResolverInterface;
+use Symfony\Component\HttpKernel\KernelInterface;
+use Symfony\Component\Routing\RouteCollection;
+
+final class Plugin implements BundlePluginInterface, RoutingPluginInterface
+{
+    public function getBundles(ParserInterface $parser): array
+    {
+        return [BundleConfig::create(BirchSeekContaoBundle::class)->setLoadAfter([ContaoNewsBundle::class])];
+    }
+
+    public function getRouteCollection(LoaderResolverInterface $resolver, KernelInterface $kernel): ?RouteCollection
+    {
+        $directory = __DIR__ . '/../Webhook';
+        $loader = $resolver->resolve($directory, 'attribute');
+
+        return $loader ? $loader->load($directory, 'attribute') : null;
+    }
+}

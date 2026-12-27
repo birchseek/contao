@@ -1,0 +1,22 @@
+{% trans_default_domain 'contao_tl_news_archive' %}
+{% set text = 'tl_news_archive.birchseekInfo.' %}
+<div class="widget clr">
+    <h3>{{ (text ~ 'headline')|trans }}</h3>
+    <ol style="margin: .5em 0 1em; padding-left: 1.5em; list-style: decimal; line-height: 1.5">
+        <li>
+            <label for="ctrl_birchseekEndpoint">{{ (text ~ 'step1')|trans }}</label>
+            <input type="url" id="ctrl_birchseekEndpoint" class="tl_text" style="margin: .4em 0" value="{{ endpoint }}" readonly onfocus="this.select()">
+        </li>
+        <li>{{ (text ~ 'step2')|trans }}</li>
+        <li>{{ (text ~ 'step3')|trans }}</li>
+    </ol>
+    <h3>{{ (text ~ 'last')|trans }}</h3>
+    <p style="margin: .5em 0">
+        {%- if delivery is null -%}
+            {{ (text ~ 'none')|trans }}
+        {%- else -%}
+            {{ delivery.received|date('Y-m-d H:i') }}, {{ delivery.title }}.
+            {{ delivery.accepted ? (text ~ delivery.result.status)|trans : (text ~ 'failed')|trans([delivery.result.error]) }}
+        {%- endif -%}
+    </p>
+</div>

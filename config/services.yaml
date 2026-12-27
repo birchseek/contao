@@ -1,0 +1,27 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            string $kernelSecret: '%kernel.secret%'
+            string $projectDir: '%kernel.project_dir%'
+            string $uploadPath: '%contao.upload_path%'
+
+    BirchSeek\Contao\:
+        resource: ../src/
+        exclude:
+            - ../src/BirchSeekContaoBundle.php
+            - ../src/ContaoManager/
+            - ../src/Article/Article.php
+            - ../src/Article/*Block.php
+            - ../src/Page/PageTags.php
+            - ../src/Settings/ArchiveSettings.php
+            - ../src/Webhook/Answer.php
+            - ../src/Webhook/Delivery.php
+
+    BirchSeek\Contao\Webhook\DeliverController:
+        public: true
+
+    BirchSeek\Contao\Page\PageCache:
+        arguments:
+            - '@?fos_http_cache.cache_manager'
