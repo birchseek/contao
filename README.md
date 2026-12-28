@@ -38,6 +38,9 @@ website or language.
 | Publish date | Date and time |
 | Structured data | JSON-LD in the head of the page, in place of the data that Contao makes for the news |
 
+The text from BirchSeek starts with the title as an h1. The bundle takes this heading out, because the
+page already has the title. It keeps a different h1.
+
 Images go to `files/birchseek`, which is a public folder. Contao has no tags for news, so the tags of an
 article are not saved.
 

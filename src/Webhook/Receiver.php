@@ -15,7 +15,7 @@ use Psr\Log\LoggerInterface;
  */
 final class Receiver
 {
-    private const NAME = 'contao/1.0.0';
+    private const NAME = 'contao/1.0.1';
 
     public function __construct(
         private readonly ArticleWriter $writer,

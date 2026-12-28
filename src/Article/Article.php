@@ -51,7 +51,7 @@ final class Article
             $id,
             self::text($data, 'title'),
             self::text($data, 'slug'),
-            self::text($data, 'html'),
+            OpeningHeading::removeFromHtml(self::text($data, 'html'), self::text($data, 'title')),
             self::text($data, 'excerpt'),
             self::text($meta, 'title'),
             self::text($meta, 'description'),
